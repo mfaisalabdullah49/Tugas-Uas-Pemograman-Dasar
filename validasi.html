@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Elemen Interaktif</title>
+  </head>
+  <body>
+    <form action="myform">
+      <h1>Elemen Interaktif</h1>
+
+      <label>Nama</label><br />
+      <input type="text" id="name" /><br />
+      <span id="NamaError" class="error"></span><br /><br />
+
+      <label> Email</label><br />
+      <input type="text" id="email" /><br />
+      <span id="EmailError" class="error"></span><br /><br />
+
+      <label>Tanggal Lahir</label><br />
+      <input type="date" id="tanggalLahir" /><br />
+      <span id="TanggalLahirError" class="error"></span><br /><br />
+
+      <button type="submit">Tampilkan</button>
+    </form>
+    <p id="formSuccses" class="Succses"></p>
+
+    <!-- hasil -->
+    <div id="hasil">
+      <h2>Pendaftaran Berhasil</h2>
+      <p id="hasilName"></p>
+      <p id="hasilEmail"></p>
+      <p id="hasilTanggalLahir"></p>
+    </div>
+
+    <script>
+      const form = document.getElementById("myform");
+      const name = document.getElementById("nama");
+      const NamaError = document.getElementById("NamaError");
+      const email = document.getElementById("email");
+      const EmailError = document.getElementById("EmailError");
+      const tanggalLahir = document.getElementById("tanggalLahir");
+      const TanggalLahirError = document.getElementById("TanggalLahirError");
+      const formSucccses = document.getElementById("formSuccses");
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        let valid = true;
+
+        if (nama.value.trim() === "") {
+          NamaError.textContent = "Nama wajib di isi";
+          valid = false;
+        } else {
+          NamaError.textContent = "";
+        }
+        if (email.value.includes("@")) {
+          EmailError.textContent = "Email tidak valid";
+          valid = false;
+        } else {
+          email.textContent = "";
+        }
+        if (tanggalLahir.value.trim() === "") {
+          TanggalLahirError.textContent = "Tanggal wajib di isi";
+          valid = false;
+        } else {
+          TanggalLahirError.textContent = "";
+        }
+
+        if (valid) {
+          formSuccses.textContent = " Form Berhasil di kirim";
+        }
+      });
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        <!-- hasil -->
+        const nama = document.getElementById("nama").value;
+        const nmail = document.getElementById("email").value;
+        const TanggalLahir = document.getElementById("tanggalLahir").value;
+
+        document.getElementById("hasilName").textContent = "nama" + nama;
+        document.getElementById("hasilEmail").textContent = "email" + nmail;
+        document.getElementById("hasilTanggalLahir").textContent =
+          "TanggalLahir" + TanggalLahir;
+
+        document.getElementById("hasil").style.display = "block";
+      });
+    </script>
+  </body>
+</html>

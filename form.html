@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>from valdasi</title>
+  </head>
+  <body>
+    <h1>Pendaftaran Seminar</h1>
+    <label>Nama</label><br />
+    <input type="text" id="name" placeholder="Masukan Nama" /><br /><br />
+
+    <label> Email</label><br />
+    <input type="text" id="Email" placeholder="Maukan Email" /><br /><br />
+
+    <label>Tanggal Lahir</label><br />
+    <input
+      type="date"
+      id="Tanggal Lahir"
+      placeholder="Masukan Tanggal Lahir"
+    /><br />
+    <br />
+
+    <button type="submit">Daftar</button>
+
+    <div id="hasil">
+      <h2>Pendaftaran Berhasil</h2>
+      <p id="hasilName"></p>
+      <p id="hasilEmail"></p>
+      <p id="hasilTanggalLahir"></p>
+    </div>
+
+    <script>
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const nama = document.getElementById("nama").value;
+        const email = document.getElementById("email").value;
+        const TanggalLahir = document.getElementById("tanggalLahir").value;
+
+        document.getElementById("hasilName").textContent = "nama" + nama;
+        document.getElementById("hasilEmail").textContent = "email" + nmail;
+        document.getElementById("hasilTanggalLahir").textContent =
+          "TanggalLahir" + TanggalLahir;
+
+        document.getElementById("hasil").style.display = "block";
+      });
+    </script>
+  </body>
+</html>

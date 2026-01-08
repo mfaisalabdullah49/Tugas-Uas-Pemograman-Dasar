@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Perkondisian</title>
+  </head>
+  <body>
+    <h1>Tahun Kabinet</h1>
+    <script>
+      let tahun = prompt(" masukan tahun:");
+
+      if (tahun <= 2023) {
+        document.write("<p>tahun " + tahun + "bukan tahun kabinet</p>");
+      }
+      if (tahun >= 2024) {
+        document.write("<p>tahun " + tahun + " tahun kabinet</p>");
+      }
+      if (tahun <= 2100) {
+        document.write("<p>tahun " + tahun + " bukan tagun kabinet</p>");
+      }
+      if (tahun >= 2400) {
+        document.write("<p>tahun" + tahun + " tahun kabinet </p>");
+      } else {
+        document.write(
+          "<p>tahun" + tahun + " bukan termasuk kabinet maupupun kabinet</p>"
+        );
+      }
+    </script>
+  </body>
+</html>
